@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eclipses from whole numbers · ylfeid</title>
+  <meta name="description" content="How the Antikythera mechanism's Saros dial turns exactly four times in 223 months, and how well its eclipse glyphs match the sky from 250 to 50 BC.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="note.css">
+</head>
+<body>
+  <div class="site">
+    <header class="top">
+      <a class="name" href="../">ylfeid</a>
+      <span class="slash">/</span>
+      <a class="here" href="../#notes">notes</a>
+    </header>
+
+    <article>
+      <p class="meta">antikythera · december 2026</p>
+      <h1>eclipses from whole numbers</h1>
+
+      <p class="lede">On the back of the Antikythera mechanism, a pointer winds four times around a spiral of 223 cells, one per lunar month. Some cells carry a glyph: Σ for a lunar eclipse, Η for a solar one. Turn the crank, and the pointer shows which months will have one.</p>
+
+      <h2>why 223</h2>
+      <p>An eclipse needs a New or Full Moon close to one of the two points where the Moon's orbit crosses the Sun's path. Those are two different cycles: the synodic month, from one New Moon to the next, and the draconic month, from one crossing to the next. 223 synodic months come within 0.04 days of 242 draconic months. So after 223 months, about 18 years and 11 days, the same alignment returns and the eclipses repeat. Babylonian astronomers knew this cycle; we call it the Saros.</p>
+
+      <figure>
+        <img src="media/saros.jpg" alt="The lower dial on the back plate of the reconstruction: a four-turn spiral of month cells with eclipse glyphs, a pointer, and a small three-sector dial inside" width="980" height="716" loading="lazy">
+        <figcaption>the Saros dial on the back of the reconstruction, with the three-sector Exeligmos dial inside it.</figcaption>
+      </figure>
+
+      <h2>from teeth to months</h2>
+      <p>The Saros pointer is driven from e3, the large wheel that carries the lunar anomaly gearing and turns 477/4237 times a year. Two more meshes, e4 to f1 and f2 to g1, give the pointer's rate in turns per year:</p>
+      <p class="eq">(477/4237) · (188/53) · (30/54) = 940/4237</p>
+      <p>The mechanism counts 235 lunar months in 19 years, the Metonic relation, so it makes 235/19 months per year. Then 940/4237 is exactly</p>
+      <p class="eq">940/4237 = (4/223) · (235/19)</p>
+      <p>four turns per 223 months, with nothing left over. The 223 is in the bronze: it is the tooth count of e3, and 4237 = 19 × 223. In my reconstruction every ratio is computed from tooth counts in exact fractions, so the pointer is never off by rounding, even a million years from the epoch.</p>
+
+      <h2>checking it against the sky</h2>
+      <p>The dial starts at the Full Moon of 12 May 205 BC, following Freeth (2014), and the glyphs are generated with his Eclipse Year Model, an integer scheme that reproduces the glyphs read on the surviving fragments. I then read every real Full and New Moon from 250 to 50 BC, from a modern ephemeris, against the glyph under the pointer at that moment.</p>
+
+      <table>
+        <thead><tr><th></th><th class="n">glyphs met</th><th class="n">on an eclipse</th><th>notes</th></tr></thead>
+        <tbody>
+          <tr><td>lunar (Σ)</td><td class="n">421</td><td class="n">407</td><td>303 umbral, 104 penumbral, 14 on no eclipse</td></tr>
+          <tr><td>solar (Η)</td><td class="n">310</td><td class="n">300</td><td>anywhere on Earth</td></tr>
+        </tbody>
+      </table>
+
+      <p>Of the 312 umbral lunar eclipses in those two centuries, the dial missed 9, and none of the misses falls within 54 years of the epoch. The solar glyphs are better than they look. 176 real solar eclipses had no glyph, but most of them could not be seen from Greece: of the 67 visible from Rhodes, 64 were predicted. The scheme's lopsided north–south limits encode what was observable from the northern Mediterranean.</p>
+
+      <h2>where it drifts</h2>
+      <p>The gearing isn't what limits it. The dial's mean month, 365.25 × 19 / 235 = 29.53085 days, drifts by less than half a day against the real month over the whole span. The misses come from the Saros itself: it is 0.04 days off a whole number of draconic months, so after three cycles the real eclipses slide against the fixed sequence of glyphs.</p>
+      <p>One more check came for free. The only things fitted are the settings a maker would set at the bench, such as the angle of each pointer on its tube. The mean-Sun setting comes out at 46.75°, exactly the value Freeth derived independently from the eclipse times inscribed on this dial.</p>
+
+      <nav class="after">
+        <a href="../#notes">← notes</a>
+        <a href="https://ylfeid.xyz/antikythera/">open antikythera ↗</a>
+        <a href="https://github.com/ylfeid/antikythera">source ↗</a>
+      </nav>
+    </article>
+
+    <footer class="foot">© 2026 kron kastrati</footer>
+  </div>
+</body>
+</html>

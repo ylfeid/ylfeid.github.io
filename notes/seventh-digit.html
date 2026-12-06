@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>chasing the seventh digit of Szabo &amp; Ostlund · ylfeid</title>
+  <meta name="description" content="Matching the HeH⁺ program in Modern Quantum Chemistry to ten digits meant reproducing one of its shortcuts.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="note.css">
+</head>
+<body>
+  <div class="site">
+    <header class="top">
+      <a class="name" href="../">ylfeid</a>
+      <span class="slash">/</span>
+      <a class="here" href="../#notes">notes</a>
+    </header>
+
+    <article>
+      <p class="meta">atomos · december 2026</p>
+      <h1>chasing the seventh digit of Szabo &amp; Ostlund</h1>
+
+      <p class="lede">Matching a textbook to ten digits meant reproducing one of its shortcuts.</p>
+
+      <p>Szabo and Ostlund's <em>Modern Quantum Chemistry</em> ends with a short Fortran program that solves the helium hydride ion, HeH⁺, in a minimal basis. Its printed output lists every intermediate result (overlaps, the core Hamiltonian, orbital energies, the total energy) to about ten digits. That makes it a sharp test for a new Hartree–Fock code: the same molecule at R = 1.4632 a₀, with the same STO-3G exponents, ζ = 2.0925 for helium and 1.24 for hydrogen.</p>
+      <p>Atomos matched almost everything. The exception was the overlap between the two basis functions, S₁₂, which was off by 6.4·10⁻⁷. That is small, but the book prints ten digits, and the error was far too large to be rounding.</p>
+
+      <h2>the clue</h2>
+      <p>Relative to S₁₂ ≈ 0.45, an error of 6.4·10⁻⁷ is 1.4·10⁻⁶. A relative error that size points to a scale factor rather than a wrong integral.</p>
+      <p>Each STO-3G function is a fixed sum of three Gaussians. The book uses the coefficients 0.444635, 0.535328 and 0.154329: six digits. With those coefficients, the function's overlap with itself is not exactly 1 but 1 + 1.4·10⁻⁶. Modern codes, including Atomos and PySCF, rescale every contraction so that each function is exactly normalised. The book's program uses the coefficients as printed.</p>
+      <p>Both functions in HeH⁺ use the same contraction (only the exponents are scaled), so both carry the same factor, and the overlap between them grows by the same 1.4·10⁻⁶ of itself:</p>
+      <p class="eq">0.4508 × 1.4·10⁻⁶ ≈ 6.4·10⁻⁷</p>
+      <p>That is exactly the discrepancy.</p>
+
+      <h2>reproducing the shortcut</h2>
+      <p>Atomos's basis loader gained one switch, used only for this test, that leaves a contraction exactly as published. With it, S₁₂ agrees with the book to 5·10⁻¹¹.</p>
+
+      <table>
+        <thead><tr><th>quantity</th><th class="n">atomos</th><th class="n">Szabo &amp; Ostlund</th></tr></thead>
+        <tbody>
+          <tr><td>S₁₂</td><td class="n">0.4507704</td><td class="n">0.4507704116</td></tr>
+          <tr><td>H<sup>core</sup>₁₁</td><td class="n">−2.6527447</td><td class="n">−2.652744703</td></tr>
+          <tr><td>H<sup>core</sup>₁₂</td><td class="n">−1.3472052</td><td class="n">−1.347205024</td></tr>
+          <tr><td>ε₁</td><td class="n">−1.5974518</td><td class="n">−1.597448132</td></tr>
+          <tr><td>E total</td><td class="n">−2.8606587</td><td class="n">−2.86066199152</td></tr>
+        </tbody>
+      </table>
+
+      <p>The energies still differ by a few millionths of a hartree, and that is the second shortcut. The program evaluates the Boys function F₀, which every electron-repulsion integral needs, through the Abramowitz–Stegun approximation to the error function. That approximation is good to 1.5·10⁻⁷, and its error moves the energies by a few µEh. Rather than copy it too, the validation allows 10⁻⁵ Eh on those rows. The real test of the energies is PySCF, run on the same basis: there the total energies of every molecule agree to within a few 10⁻¹² Eh.</p>
+
+      <h2>the point</h2>
+      <p>Neither program has a bug. The difference is between two reasonable conventions, and it only shows at the seventh digit. When a reference prints more digits than its inputs carry, matching it means reproducing its arithmetic as well as its physics.</p>
+
+      <nav class="after">
+        <a href="../#notes">← notes</a>
+        <a href="https://ylfeid.xyz/atomos/?m=heh%2B&amp;b=sto-3g">HeH⁺ in atomos ↗</a>
+        <a href="https://ylfeid.xyz/atomos/validation.html">validation ↗</a>
+      </nav>
+    </article>
+
+    <footer class="foot">© 2026 kron kastrati</footer>
+  </div>
+</body>
+</html>
