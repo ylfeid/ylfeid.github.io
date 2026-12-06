@@ -25,7 +25,7 @@ a { color: inherit; text-decoration: none; }
 a:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; border-radius: 2px; }
 
 .site {
-  width: min(680px, 100% - 48px);
+  width: min(1200px, 100% - 48px);
   margin: 0 auto;
   min-height: 100vh;
   min-height: 100dvh;
@@ -33,7 +33,7 @@ a:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; border-radi
   flex-direction: column;
 }
 
-.top { display: flex; align-items: baseline; gap: 10px; padding: 32px 0 0; }
+.top { display: flex; align-items: center; gap: 10px; padding: 32px 0 0; min-height: 68px; }
 .top .name { font-size: 20px; font-weight: 500; letter-spacing: -.01em; color: var(--dim); transition: color .2s; }
 .top .name:hover { color: var(--fg); }
 .top .slash { font-size: 20px; color: var(--faint); }
@@ -41,7 +41,8 @@ a:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; border-radi
 
 article {
   flex: 1;
-  width: 100%;
+  width: min(680px, 100%);
+  margin: 0 auto;
   padding: 12vh 0 10vh;
   font-size: 16px;
   line-height: 1.7;
@@ -119,7 +120,7 @@ td:first-child { white-space: nowrap; }
 
 @media (max-width: 480px) {
   .site { width: calc(100% - 32px); }
-  .top { padding-top: 24px; }
+  .top { padding-top: 24px; min-height: 60px; }
   article { padding-top: 48px; font-size: 15px; }
   .wide { width: 100%; margin-left: 0; transform: none; }
   table { font-size: 11px; }
